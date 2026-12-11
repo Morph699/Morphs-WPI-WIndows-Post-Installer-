@@ -1,56 +1,99 @@
 <img width="1672" height="941" alt="acf9941b-5a79-4ca7-93ff-198830934b64" src="https://github.com/user-attachments/assets/1082b1ed-bb66-4d6c-b997-a814889b6033" />
----
+Morphs Post-Installer (MorphsWPI)
 
-### **Morphs Post-Installer (MorphsWPI v1.10)**
-**Portable Windows 10 & Windows 11 (x64) Post-Install, Software Deployment & System Tweak Suite — 100% Free & Donation-Supported**
+The Zero-Bloat, High-Speed Windows Post-Installation & App Deployment Suite
+Built for Windows 10 & Windows 11 (x64) | 100% Free & Standalone
 
-Morphs Post-Installer (**MorphsWPI**) is a lightweight, standalone post-setup deployment utility built for clean Windows installations, NTLite/custom ISOs, USB repair toolkits, and multi-PC provisioning. Drop your installers, portable archives, and scripts alongside the executable—MorphsWPI auto-discovers everything, detects what is already installed, and deploys your entire software stack in your exact custom order with zero unattended hassles.
+Overview
 
----
+Morphs Post-Installer is a lightweight, fully portable deployment and system
+provisioning suite designed for IT technicians, system builders, and power
+users. Whether setting up a fresh Windows installation, deploying standardized
+configurations across multiple machines, or running unattended setup from a
+USB/ISO drive, MorphsWPI orchestrates your entire software stack and system
+customization workflow in a single run.
 
-### **Key Features & Capabilities**
+Engineered with zero third-party dependencies, MorphsWPI operates entirely
+offline with zero telemetry, zero background agents, and native Windows
+integration.
 
-#### **1. Dual-Mode Workflow (Builder Mode & Locked User Mode)**
-* **Builder Mode:** Full configuration suite to scan folders, customize display names, silent switches, detection rules, execution priority (`1–N`), multi-line post-install commands, profiles, and custom tinted wallpapers.
-* **User Deployment Mode:** Clean, locked-down interface driven by `MasterConfig.json` with an optional auto-install countdown (`Off`, `10s`, `15s`, `30s`, `60s`), background `music.mp3` playback (via NAudio with mute toggle), and password-protected Builder unlock inside *Support & About*.
+Key Capabilities
 
-#### **2. Smart Multi-Source Scanner & Dual-Architecture Detection**
-* Scans `.exe`, `.msi`, portable archives (`.zip`, `.7z`, `.rar`), scripts (`.cmd`, `.bat`, `.ps1`), and **60+ built-in Windows tweaks**.
-* Automatically fingerprints installer engines (**Inno Setup, NSIS, WiX Burn, InstallShield, Squirrel, 7z SFX, MSI**) and prefills silent switches.
-* Scans both **64-bit & 32-bit** registry uninstall hives plus deep runtime probes (7-Zip, DirectX 9, .NET Framework 4.8.1, .NET Desktop Runtimes, Visual C++, Java, Microsoft Office, Chrome, WebView2, WinRAR, StartAllBack/StartIsBack, and more) to flag items that are already installed.
+1. Dual Deployment Modes
 
-#### **3. Exact `1–N` Execution Ordering & Checked-First Grouping**
-* Arrange your checked deployment items in any sequence using **Move to Top (`Ctrl+Home`), Move Up (`Alt+Up`), Move Down (`Alt+Down`), Move to Bottom (`Ctrl+End`),** or **Set Priority Number**.
-* Checked deployment queues stay cleanly grouped together at the top (`1..N`) without unchecked items mixing in between.
+  - User Mode: A streamlined, distraction-free deployment screen featuring
+    one-click installs, automated countdown timers, and live progress tracking.
+    Ideal for client hand-offs and automated first-boot routines.
+  - Builder Mode: A dedicated configuration studio that allows administrators to
+    scan directories, configure silent arguments, fine-tune package order, stage
+    multi-line batch commands, and export distribution templates.
 
-#### **4. Multi-Line Extra Commands & Zero-Popup Execution**
-* **Edit Item** includes a multi-line **Extra Commands** `.cmd` editor—run `taskkill`, `Reg.exe` customizations, `for %%i` loops, or secondary theme installers silently inside the package's own folder immediately after installation.
-* Silent `.exe` installers launch via Windows `ShellExecute` (`Hidden`), while `.msi`, `.cmd`/`.bat`, and `.ps1` execute completely hidden with zero flashing console windows.
+2. Universal Package & Script Ingestion
 
-#### **5. Live Autoscroll Queue & Desktop Manual Recovery Log**
-* Multi-threaded background deployment engine keeps the UI responsive with a live progress bar, elapsed timer, **Simulation Mode**, and **live autoscroll** that tracks and highlights each package as it moves from `Running...` to `Installed` / `Applied`.
-* If any package fails during a live run, MorphsWPI automatically saves a ready-to-use **`MorphsWPI_Failed_Installs_<timestamp>.txt`** log directly on the user's **Desktop** containing the exact file path, switches, extra commands, and copy-paste manual run line.
+  - Direct Installer Support: Automatically detects and stages .exe and .msi
+    installers. Built-in heuristics identify common packaging engines (Inno
+    Setup, NSIS, WiX, MSI) and apply standard silent flags automatically.
+  - Portable Application Extraction: Automatically extracts compressed
+    application archives (.zip, .7z, .rar) into a structured portable directory
+    and creates optional Start Menu shortcuts.
+  - Script Automation: Natively runs .cmd, .bat, and .ps1 automation routines
+    with custom argument parsing and execution prioritization.
+  - Chained Extra Commands: Run post-installation configuration scripts
+    seamlessly in the background for packages requiring custom license
+    activation, cleanup, or config drops.
 
-#### **6. Portable JSON Profiles, `MasterConfig` Sync & AppData Auto-Backup**
-* **Export JSON / Open JSON:** Export your checked items along with their exact `1–N` order, silent switches, and extra commands into a portable `.json` profile backup—and restore them anytime across drives or PCs.
-* **Self-Contained `MasterConfig.json`:** *Save Master Default* embeds your checked items, `1–N` order, switches, theme, font scale, wallpaper, and reboot setting directly into `MasterConfig.json` so fresh Windows/VM/ISO installs boot directly into your exact setup.
-* **Automatic AppData Mirroring:** All configuration files (`settings.json`, `catalog.json`, `profiles.json`, `MasterConfig.json`) automatically mirror to `%LOCALAPPDATA%\MorphsCreations\EngineMorphsWPI\` as a fallback backup.
+3. Built-In Windows Tweaks & System Optimization
 
-#### **7. Portable App Extraction & First-Boot / ISO Automation**
-* Extracts `.zip`, `.7z`, and `.rar` archives into `C:\PortableApps\<Category>\<AppName>` (flattening nested folders and creating Start Menu shortcuts).
-* Built-in **First-Boot Setup** assistant generates `Run_FirstBoot.cmd` and schedules `HKLM\...\RunOnce` entries, with full CLI support (`-AutoRun`, `-Profile`, `-Countdown`, `-Reboot`, `-Missing`, `-Builder`, `-User`).
-* Automatically saves paths inside the application folder portably (`.\`) for USB drives and slipstreamed NTLite ISOs.
+Apply over 50 curated, non-destructive registry and system enhancements
+organized by category:
 
-#### **8. Built-In 5-Tier Windows Tweaks & Maintenance Suite**
-* Over 60 zero-conflict tweaks categorized by safety tier: **Safe UI**, **Speed**, **Privacy**, **Medium**, and **Maintenance** (plus *Auto-Select Safe Tweaks* filtering).
+  - Context Menu Enhancements: Classic Windows 10 context menus on Windows 11,
+    "Take Ownership", "Open in Command Prompt / PowerShell", and cascading
+    desktop utility menus.
+  - System & Speed: Ultimate Performance power plan activation, Win32 long path
+    support, disk I/O optimization, and instant hung-app termination.
+  - Privacy & Telemetry Controls: Safe disabling of diagnostic data collection,
+    consumer feature auto-downloads, advertising IDs, and unnecessary background
+    tasks.
+  - System Maintenance: Quick access to component store cleanup (WinSxS),
+    Windows Update resets, DNS flush, and system integrity scans (SFC / DISM).
 
-#### **9. 10 WCAG AAA Themes, Dynamic Font Scaling & Custom Wallpapers**
-* All **10 high-contrast themes** (*Nordic Frost, Soft Slate Light, Dark Stealth OLED, Matrix Green, Cyber Yellow, Cyberpunk Pink, Dracula Purple, Blood Matrix, Solarized Ocean, Sunset Amber*) and **3 typography scales** (*Small, Medium, Large*) are 100% unlocked out of the box, with support for custom theme-tinted wallpapers.
+4. Intelligent Queue Management & Failure Recovery
 
----
+  - Execution Priority Ordering: Full control over deployment sequence with
+    checked-first prioritization and keyboard-driven reordering (Alt+Up /
+    Alt+Down).
+  - Installed Software Detection: Scans the machine in real time against Windows
+    registry records and file paths to identify already-installed applications
+    and prevent duplicate runs.
+  - Automatic Desktop Error Log: If any silent installer encounters an error or
+    returns a non-zero exit code during unattended runs, MorphsWPI writes a
+    clean manual remediation report directly to the Desktop detailing the failed
+    command lines.
 
-### **Licensing & Support**
-* **100% Free & Donation-Supported** — No paywalls, no license keys, no locked features.
-* Storefront: https://payhip.com/morphscreations * in progress 
-* Support / Tips: https://paypal.me/morph699 | https://ko-fi.com/morph699
-* Follow me on FB for more info: https://www.facebook.com/people/Morphs-Creations/61586286377805/
+5. Portable First-Boot & ISO Ready
+
+  - Relative Path Portability (.\): Automatically stores all configuration
+    entries relative to the deployment drive, ensuring full plug-and-play
+    capability across changing USB drive letters and NTLite/Windows ISO
+    post-setup routines.
+  - Profile Management: Save, load, export, and import complete hardware- or
+    role-specific application profiles via standard JSON files.
+  - Windows RunOnce Integration: Schedule single-use automated deployments on
+    the next user login directly from the UI.
+
+Technical Highlights
+
+  - Zero Runtimes Required: Native GDI+ rendering with complete DPI awareness.
+  - Resilient Dual-Path Storage: Configuration snapshots persist portably
+    alongside the executable with failover to local application storage.
+  - Theming Matrix: Includes 10 high-contrast WCAG-compliant color palettes and
+    responsive typography scaling.
+  - Background Audio Engine: Optional ambient background audio player for
+    deployment kiosk environments.
+
+Official Support & Links
+
+  - Developer: Morphs Creations
+  - Official Storefront: https://payhip.com/morphscreations
+  - Support / Tipping: PayPal | Ko-fi
